@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   labeler:
-    uses: DevSecNinja/.github/.github/workflows/labeler.yml@0d0f448de257f354c89dc3a128871235d6ba8c11 # v2.5.0
+    uses: DevSecNinja/.github/.github/workflows/labeler.yml@e28a49a14d4530962b165e0d35a8a331b2b42f23 # v3.7.1
     permissions:
       contents: read
       issues: write # Apply labels to newly opened or edited issues.
