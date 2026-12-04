@@ -65,3 +65,9 @@
 - name: question
   color: "d876e3"
   description: More information is needed
+# The CI failure issue workflow's label. labels-base.yaml has it from
+# DevSecNinja/.github v5.1.0; this repo's config-sync caller is older, and
+# label sync deletes every label missing from both files.
+- name: ci-failure
+  color: "d73a4a"
+  description: A workflow on the default branch is failing
