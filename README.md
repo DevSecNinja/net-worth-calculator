@@ -76,7 +76,7 @@ asset by expected selling costs before mortgage payoff, but keep the mortgage se
 The app does not currently track income, expenses, or cash flow and does not guarantee investment or
 property returns. Rich Dad's "puts money in your pocket" framing is a distinct cash-flow heuristic,
 not the standard balance-sheet definition used here. This treatment follows the
-[Federal Reserve household balance sheet](https://www.federalreserve.gov/releases/z1/current/default.htm)
+[Federal Reserve household balance sheet](https://www.federalreserve.gov/releases/z1/)
 and the
 [Consumer Financial Protection Bureau definition of home equity](https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-loan-en-106/).
 Runtime calculation remains entirely local; these are documentation links only.

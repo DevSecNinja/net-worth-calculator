@@ -1,0 +1,2 @@
+# The CFPB site blocks bots (403), though it loads in a browser.
+^https://www\.consumerfinance\.gov/

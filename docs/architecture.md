@@ -64,7 +64,7 @@ reclassify assets according to income or expenses and has no cash-flow toggle. I
 flow, and return forecasting are outside the current product scope.
 
 These semantics align with the
-[Federal Reserve Financial Accounts household balance sheet](https://www.federalreserve.gov/releases/z1/current/default.htm),
+[Federal Reserve Financial Accounts household balance sheet](https://www.federalreserve.gov/releases/z1/),
 which reports household real estate among assets and home mortgages among liabilities, and the
 [Consumer Financial Protection Bureau's home-equity definition](https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-loan-en-106/).
 Rich Dad's "puts money in your pocket" framing is documented as a separate cash-flow heuristic rather
