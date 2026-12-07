@@ -273,6 +273,6 @@ without changing net-worth classifications.
 - [Workbox precaching](https://developer.chrome.com/docs/workbox/modules/workbox-precaching)
 - [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/)
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
-- [Federal Reserve Financial Accounts of the United States](https://www.federalreserve.gov/releases/z1/current/default.htm)
+- [Federal Reserve Financial Accounts of the United States](https://www.federalreserve.gov/releases/z1/)
 - [Federal Reserve household balance sheet](https://www.federalreserve.gov/releases/z1/20240307/html/b101h.htm)
 - [Consumer Financial Protection Bureau: What is a home equity loan?](https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-loan-en-106/)
