@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Harden runner
-        uses: DevSecNinja/.github/actions/harden-runner@0d0f448de257f354c89dc3a128871235d6ba8c11 # v2.5.0
+        uses: DevSecNinja/.github/actions/harden-runner@9ff5eeebf97f7884479f42fc4b7aa9622604f85a # v6.0.1
         with:
           egress-policy: audit
       - name: Checkout code
@@ -42,7 +42,7 @@ jobs:
         run: npm run test:coverage -- --reporter=default --reporter=junit --outputFile.junit=test-results.xml
       - name: Publish test results
         if: always()
-        uses: DevSecNinja/.github/actions/test-report@5452dbd33d61b4fc58b1780f57e0b60ff131be75 # v4.10.0
+        uses: DevSecNinja/.github/actions/test-report@9ff5eeebf97f7884479f42fc4b7aa9622604f85a # v6.0.1
         with:
           paths: test-results.xml
           title: vitest
@@ -55,7 +55,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Harden runner
-        uses: DevSecNinja/.github/actions/harden-runner@0d0f448de257f354c89dc3a128871235d6ba8c11 # v2.5.0
+        uses: DevSecNinja/.github/actions/harden-runner@9ff5eeebf97f7884479f42fc4b7aa9622604f85a # v6.0.1
         with:
           egress-policy: audit
       - name: Checkout code
