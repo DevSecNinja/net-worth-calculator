@@ -166,7 +166,7 @@ export function ClampedChartTooltipContent<TDatum extends object>({
         left: viewportLeft,
         right: viewportLeft + viewportWidth,
       });
-      if (shift !== 0) wrapper.style.translate = `${shift}px 0`;
+      if (shift !== 0) wrapper.style.translate = `${shift}px`;
     };
 
     clamp();
