@@ -13,5 +13,6 @@
     "github>DevSecNinja/.github//.renovate/labels.json5",
     "github>DevSecNinja/.github//.renovate/packageRules.json5",
     "github>DevSecNinja/.github//.renovate/semanticCommits.json5",
+    "github>DevSecNinja/.github//.renovate/typescript-eslint.json5",
   ],
 }
