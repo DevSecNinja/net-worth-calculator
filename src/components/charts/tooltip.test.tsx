@@ -1,9 +1,11 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
+import type { TooltipContentProps } from 'recharts';
 
 import { catalogs, type MessageKey, type SupportedLocale } from '@/features/locale/catalog';
 
 import {
   ChartDetailSurface,
+  ClampedChartTooltipContent,
   chartDatumAtIndex,
   formatAllocationPercent,
   horizontalTooltipShift,
@@ -52,6 +54,45 @@ describe('chart tooltip helpers', () => {
         { left: 0, right: 320 },
       ),
     ).toBe(-53);
+  });
+
+  it('re-clamps when Recharts moves the tooltip after measuring it', async () => {
+    const bounds = (left: number, width: number) =>
+      ({ left, right: left + width, top: 0, bottom: 100, width, height: 100 }) as DOMRect;
+    const tooltipProps = {
+      active: true,
+      payload: [{ payload: { name: 'Property' } }],
+      coordinate: { x: 40, y: 40 },
+    } as unknown as TooltipContentProps;
+    Object.defineProperty(document.documentElement, 'clientWidth', {
+      configurable: true,
+      value: 320,
+    });
+    try {
+      const { container } = render(
+        <div className="chart-card__visual">
+          <div className="recharts-tooltip-wrapper" style={{ transform: 'translate(5px, 5px)' }}>
+            <ClampedChartTooltipContent
+              {...tooltipProps}
+              buildDetail={() => ({ title: 'Property', rows: [] })}
+            />
+          </div>
+        </div>,
+      );
+      const scrollport = container.querySelector<HTMLElement>('.chart-card__visual');
+      const wrapper = container.querySelector<HTMLElement>('.recharts-tooltip-wrapper');
+      const surface = screen.getByTestId('chart-tooltip').parentElement;
+      if (!scrollport || !wrapper || !surface) throw new Error('Tooltip markup is missing.');
+      scrollport.getBoundingClientRect = () => bounds(20, 280);
+      surface.getBoundingClientRect = () =>
+        bounds(20 + Number(/translate\((\d+)px/.exec(wrapper.style.transform)?.[1] ?? 0), 200);
+
+      wrapper.style.transform = 'translate(150px, 5px)';
+
+      await waitFor(() => expect(wrapper.style.translate).toBe('-70px 0'));
+    } finally {
+      Reflect.deleteProperty(document.documentElement, 'clientWidth');
+    }
   });
 
   it.each([
