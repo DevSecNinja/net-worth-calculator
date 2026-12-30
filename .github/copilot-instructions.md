@@ -1,6 +1,6 @@
 # Copilot instructions
 
-- Use Node.js 24 and npm. Install with `npm ci`; do not substitute another package manager.
+- Use the Node.js version pinned in `.mise.toml` and npm. Install with `npm ci`; do not substitute another package manager.
 - The app is a static React/TypeScript/Vite PWA. `src/domain` is pure financial logic, `src/storage`
   owns cryptography/persistence/files, `src/features` owns workflows, and `src/pwa` owns lifecycle.
 - Preserve the local-only boundary: no APIs, analytics, telemetry, remote assets, plaintext vault

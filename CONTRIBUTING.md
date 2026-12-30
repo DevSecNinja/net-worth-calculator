@@ -12,7 +12,7 @@ boundary, deterministic financial behavior, accessibility, and static-host deplo
 
 ## Development
 
-Use Node.js 24 and npm 11 or newer:
+Use the Node.js version pinned in `.mise.toml` and npm 11 or newer:
 
 ```powershell
 mise install
