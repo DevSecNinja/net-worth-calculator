@@ -89,7 +89,7 @@ describe('chart tooltip helpers', () => {
 
       wrapper.style.transform = 'translate(150px, 5px)';
 
-      await waitFor(() => expect(wrapper.style.translate).toBe('-70px 0'));
+      await waitFor(() => expect(wrapper.style.translate).toBe('-70px'));
     } finally {
       Reflect.deleteProperty(document.documentElement, 'clientWidth');
     }
