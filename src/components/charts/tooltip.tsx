@@ -133,7 +133,7 @@ export function ChartDetailSurface({
   );
 }
 
-function ClampedChartTooltipContent<TDatum extends object>({
+export function ClampedChartTooltipContent<TDatum extends object>({
   active,
   payload,
   buildDetail,
@@ -177,8 +177,18 @@ function ClampedChartTooltipContent<TDatum extends object>({
     const resizeObserver = new ResizeObserver(clamp);
     resizeObserver.observe(surface);
     resizeObserver.observe(scrollport);
+    // Recharts measures the tooltip after rendering and then moves the wrapper with `transform`,
+    // which changes neither the effect dependencies nor any observed size.
+    let wrapperTransform = wrapper.style.transform;
+    const wrapperObserver = new MutationObserver(() => {
+      if (wrapper.style.transform === wrapperTransform) return;
+      wrapperTransform = wrapper.style.transform;
+      clamp();
+    });
+    wrapperObserver.observe(wrapper, { attributes: true, attributeFilter: ['style'] });
 
     return () => {
+      wrapperObserver.disconnect();
       resizeObserver.disconnect();
       scrollport.removeEventListener('scroll', clamp);
       window.removeEventListener('resize', clamp);
