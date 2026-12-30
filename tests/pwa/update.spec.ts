@@ -26,9 +26,11 @@ function buildVersion(sha: string, output: string) {
   mkdirSync(output, { recursive: true });
   const npmCli = process.env.npm_execpath;
   if (!npmCli) throw new Error('npm_execpath is required for the update build test.');
+  // Projects build in parallel into separate output directories; Vite's per-project command lock
+  // would otherwise reject the concurrent builds.
   execFileSync(
     process.execPath,
-    [npmCli, 'run', 'build', '--', '--outDir', output, '--emptyOutDir'],
+    [npmCli, 'run', 'build', '--', '--outDir', output, '--emptyOutDir', '--bypass-lock'],
     {
       env: { ...process.env, CI: 'true', GITHUB_SHA: ciFallbackVersion, VITE_COMMIT_SHA: sha },
       stdio: 'pipe',
