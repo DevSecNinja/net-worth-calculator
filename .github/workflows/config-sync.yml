@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   sync:
-    uses: DevSecNinja/.github/.github/workflows/config-sync.yml@46408b74c0c0d9927c42ae8b69d690d5548f2dba # v6.3.0
+    uses: DevSecNinja/.github/.github/workflows/config-sync.yml@87ee55c5036f03c337dfd7dcfef4088739be81b9 # v6.4.0
     permissions:
       contents: write # Commit the synchronized configuration branch.
       pull-requests: write # Open or update the synchronization PR.
