@@ -102,7 +102,7 @@ standalone signals but do not claim to install through the physical iOS home scr
 
 ## Local setup
 
-Prerequisites are Git, Node.js 24 with npm 11 or newer, and Playwright browser dependencies.
+Prerequisites are Git, the Node.js version pinned in `.mise.toml` with npm 11 or newer, and Playwright browser dependencies.
 
 ```powershell
 git clone https://github.com/DevSecNinja/net-worth-calculator.git
