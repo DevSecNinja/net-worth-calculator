@@ -18,13 +18,27 @@ describe('backup file capability fallbacks', () => {
   });
 
   it('uses a non-identifying download fallback', async () => {
+    // Stub the object URL instead of relying on the test environment's
+    // implementation: Vitest's jsdom integration can't read jsdom 31.3 Blobs
+    // (vitest-dev/vitest#12288), and the fallback only needs a URL to hand to
+    // the anchor.
+    const createObjectURL = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:backup');
+    const revokeObjectURL = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
     const click = vi
       .spyOn(HTMLAnchorElement.prototype, 'click')
       .mockImplementation(() => undefined);
-    await expect(saveBackupFile('{}', 'net-worth-backup-2026-09-03.nwvault')).resolves.toBe(
-      'download',
-    );
-    expect(click).toHaveBeenCalledOnce();
+    try {
+      await expect(saveBackupFile('{}', 'net-worth-backup-2026-09-03.nwvault')).resolves.toBe(
+        'download',
+      );
+      expect(click).toHaveBeenCalledOnce();
+      expect(createObjectURL).toHaveBeenCalledWith(expect.any(Blob));
+      await Promise.resolve();
+      expect(revokeObjectURL).toHaveBeenCalledWith('blob:backup');
+    } finally {
+      createObjectURL.mockRestore();
+      revokeObjectURL.mockRestore();
+    }
   });
 
   it('returns null when the native open picker is cancelled', async () => {
