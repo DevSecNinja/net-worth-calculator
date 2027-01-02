@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Release Please updates this file from
 Conventional Commits.
 
+## [0.5.3](https://github.com/DevSecNinja/net-worth-calculator/compare/v0.5.2...v0.5.3) (2027-01-02)
+
+
+### Bug Fixes
+
+* **charts:** re-clamp tooltip after Recharts repositions it ([#93](https://github.com/DevSecNinja/net-worth-calculator/issues/93)) ([a6f2d34](https://github.com/DevSecNinja/net-worth-calculator/commit/a6f2d341b05cf6b6d31060d869193b9ba063e491))
+* **charts:** set the tooltip shift as one translate value ([#97](https://github.com/DevSecNinja/net-worth-calculator/issues/97)) ([120cdc2](https://github.com/DevSecNinja/net-worth-calculator/commit/120cdc2bfdb3cfe7ac6be29e8a22a7a14fcfe0a3))
+* **deps:** keep playwright-core aligned with @playwright/test ([#74](https://github.com/DevSecNinja/net-worth-calculator/issues/74)) ([439b7de](https://github.com/DevSecNinja/net-worth-calculator/commit/439b7de70109d8c15af1a184ccac8e06a45bfdde))
+* **deps:** update all non-major dependencies [automerge] ([#53](https://github.com/DevSecNinja/net-worth-calculator/issues/53)) ([b6903c5](https://github.com/DevSecNinja/net-worth-calculator/commit/b6903c5abacee3eb5d396ae2ab7c3b6410a334e0))
+* **deps:** update all non-major dependencies [automerge] ([#91](https://github.com/DevSecNinja/net-worth-calculator/issues/91)) ([5237f9b](https://github.com/DevSecNinja/net-worth-calculator/commit/5237f9ba51f529f1bad6c671d35202c872bdf15a))
+* **deps:** update dependency zod to v4.6.6 [security] ([#49](https://github.com/DevSecNinja/net-worth-calculator/issues/49)) ([9b94bd3](https://github.com/DevSecNinja/net-worth-calculator/commit/9b94bd39758b6725d9a8fe7fcda7061654188798))
+* improve iOS PWA resilience and dashboard clarity ([#33](https://github.com/DevSecNinja/net-worth-calculator/issues/33)) ([6852a4d](https://github.com/DevSecNinja/net-worth-calculator/commit/6852a4dc1168decb4c09c4188c5972ceb34870dd))
+
 ## [0.5.2](https://github.com/DevSecNinja/net-worth-calculator/compare/v0.5.1...v0.5.2) (2026-09-06)
 
 
