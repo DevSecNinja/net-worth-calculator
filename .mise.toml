@@ -2,7 +2,7 @@
 min_version = "2026.12.1"
 
 [tools]
-node = "26.15.0"
+node = "26.15.1"
 actionlint = "1.7.12"
 dprint = "0.67.1"
 gitleaks = "8.30.1"
